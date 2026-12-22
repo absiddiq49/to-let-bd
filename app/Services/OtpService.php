@@ -1,7 +1,7 @@
 <?php
 namespace App\Services;
 
-use Illuminate\Support\Facades\{Cache, Hash, Log, RateLimiter};
+use Illuminate\Support\Facades\{Cache, Hash, Http, Log, RateLimiter};
 
 class OtpService {
     public function send(string $phone): bool {
@@ -9,9 +9,13 @@ class OtpService {
         $code = (string) random_int(100000, 999999);
         Cache::put("otp:$phone", Hash::make($code), now()->addMinutes(5));
         Cache::forget("otp-try:$phone");
-        // live করার আগে এখানে SMS gateway বসাতে হবে
-        if (! app()->isLocal()) throw new \RuntimeException('SMS gateway set up করা হয়নি');
-        Log::info("OTP $phone: $code");
+        if (app()->isLocal()) {
+            Log::info("OTP $phone: $code");
+        } else {
+            // parameter-এর নাম আপনার SMS provider-এর documentation অনুযায়ী বদলাবেন
+            if (! config('sms.url')) throw new \RuntimeException('SMS_URL set করা হয়নি');
+            Http::asForm()->timeout(10)->post(config('sms.url'), ['api_key' => config('sms.key'), 'number' => $phone, 'message' => "Your OTP is $code"])->throw();
+        }
         return true;
     }
     public function verify(string $phone, string $code): bool {

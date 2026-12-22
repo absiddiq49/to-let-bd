@@ -25,6 +25,6 @@ class OtpController extends Controller {
         Auth::login($user);
         $r->session()->regenerate();
         $r->session()->forget('otp_phone');
-        return redirect('/login')->with('ok', 'লগইন হয়েছে।');
+        return redirect()->intended('/')->with('ok', 'লগইন হয়েছে।');
     }
 }

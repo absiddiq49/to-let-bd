@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Listings;
 use App\Models\Listing;
 use Filament\Actions\{Action, DeleteAction};
 use Filament\Resources\Resource;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\{ImageColumn, TextColumn};
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
@@ -14,12 +14,14 @@ class ListingResource extends Resource {
 
     public static function table(Table $table): Table {
         return $table->defaultSort('created_at', 'desc')->columns([
+            ImageColumn::make('photo')->disk('public')->label('ছবি'),
             TextColumn::make('district')->label('জেলা')->searchable(),
             TextColumn::make('area')->label('এলাকা')->searchable(),
             TextColumn::make('type')->label('ধরন'),
             TextColumn::make('rent')->label('ভাড়া')->sortable(),
             TextColumn::make('user.phone')->label('মোবাইল'),
             TextColumn::make('status')->label('অবস্থা')->badge(),
+            TextColumn::make('reports_count')->counts('reports')->label('রিপোর্ট')->sortable(),
         ])->filters([
             SelectFilter::make('status')->options(['pending' => 'অপেক্ষমাণ', 'approved' => 'প্রকাশিত', 'rejected' => 'বাতিল']),
         ])->recordActions([

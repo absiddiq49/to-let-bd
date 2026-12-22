@@ -1,13 +1,13 @@
 <?php
 namespace App\Models;
-
-use Filament\Models\Contracts\FilamentUser;
-use Filament\Panel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-
-class User extends Authenticatable implements FilamentUser {
-    protected $fillable = ['name', 'email', 'password', 'phone']; // role ইচ্ছা করে বাদ
-    protected $hidden = ['password', 'remember_token'];
-    protected function casts(): array { return ['password' => 'hashed']; }
-    public function canAccessPanel(Panel $panel): bool { return $this->role === 'admin'; }
+class User extends Authenticatable {
+    use HasFactory;
+    protected $fillable = ['name','email','password','phone'];
+    protected $hidden = ['password','remember_token'];
+    protected function casts(): array { return ['password'=>'hashed','email_verified_at'=>'datetime']; }
+    public function isAdmin(): bool { return $this->role === 'admin'; }
+    public function listings() { return $this->hasMany(Listing::class); }
+    public function savedListings() { return $this->belongsToMany(Listing::class,'favorites')->withTimestamps(); }
 }

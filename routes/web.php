@@ -1,16 +1,37 @@
 <?php
-use App\Http\Controllers\{ListingController, OtpController};
-use Illuminate\Support\Facades\{Auth, Route};
+use App\Http\Controllers\{ListingController,OtpController,AdminController,AdminAuthController};
+use App\Http\Middleware\RequireAdmin;
+use Illuminate\Support\Facades\{Auth,Route};
 
-Route::get('/', [ListingController::class, 'index']);
-Route::view('/login', 'login')->name('login');
-Route::post('/otp/send', [OtpController::class, 'send'])->middleware('throttle:5,10,send');
-Route::post('/otp/verify', [OtpController::class, 'verify'])->middleware('throttle:10,10,verify');
-Route::middleware('auth')->group(function () {
-    Route::view('/post', 'post');
-    Route::get('/mine', [ListingController::class, 'mine']);
-    Route::post('/listings', [ListingController::class, 'store'])->middleware('throttle:5,60,post');
-    Route::post('/listings/{listing}/report', [ListingController::class, 'report'])->middleware('throttle:10,60,report');
-    Route::delete('/listings/{listing}', [ListingController::class, 'destroy']);
-    Route::post('/logout', function () { Auth::logout(); session()->invalidate(); session()->regenerateToken(); return redirect('/'); });
+Route::get('/',[ListingController::class,'index'])->name('home');
+Route::get('/listings/{listing}',[ListingController::class,'show'])->name('listings.show');
+Route::middleware('guest')->group(function(){
+    Route::view('/login','login')->name('login');
+    Route::post('/otp/send',[OtpController::class,'send'])->middleware('throttle:5,10')->name('otp.send');
+    Route::post('/otp/verify',[OtpController::class,'verify'])->middleware('throttle:10,10')->name('otp.verify');
+    Route::get('/admin/login',[AdminAuthController::class,'login'])->name('admin.login');
+    Route::post('/admin/login',[AdminAuthController::class,'password'])->middleware('throttle:5,10')->name('admin.password');
+    Route::post('/admin/verify',[AdminAuthController::class,'verify'])->middleware('throttle:10,10')->name('admin.verify');
+});
+Route::middleware('auth')->group(function(){
+    Route::get('/post',[ListingController::class,'create'])->name('listings.create');
+    Route::get('/mine',[ListingController::class,'mine'])->name('mine');
+    Route::get('/saved',[ListingController::class,'saved'])->name('saved');
+    Route::post('/listings',[ListingController::class,'store'])->middleware('throttle:10,60')->name('listings.store');
+    Route::get('/listings/{listing}/edit',[ListingController::class,'edit'])->name('listings.edit');
+    Route::put('/listings/{listing}',[ListingController::class,'update'])->middleware('throttle:20,60')->name('listings.update');
+    Route::post('/listings/{listing}/rented',[ListingController::class,'rented'])->name('listings.rented');
+    Route::post('/listings/{listing}/renew',[ListingController::class,'renew'])->middleware('throttle:10,60')->name('listings.renew');
+    Route::post('/listings/{listing}/report',[ListingController::class,'report'])->middleware('throttle:10,60')->name('listings.report');
+    Route::post('/listings/{listing}/favorite',[ListingController::class,'favorite'])->name('listings.favorite');
+    Route::delete('/listings/{listing}/favorite',[ListingController::class,'unfavorite'])->name('listings.unfavorite');
+    Route::delete('/listings/{listing}',[ListingController::class,'destroy'])->name('listings.destroy');
+    Route::post('/logout',function(){Auth::logout();session()->invalidate();session()->regenerateToken();return redirect()->route('home');})->name('logout');
+    Route::prefix('admin')->name('admin.')->middleware(RequireAdmin::class)->group(function(){
+        Route::get('/',[AdminController::class,'index'])->name('index');
+        Route::get('/listings/{listing}',[AdminController::class,'review'])->name('review');
+        Route::post('/listings/{listing}/moderate',[AdminController::class,'moderate'])->name('moderate');
+        Route::post('/listings/{listing}/reports/{report}/resolve',[AdminController::class,'resolve'])->name('resolve');
+        Route::get('/logs',[AdminController::class,'logs'])->name('logs');
+    });
 });

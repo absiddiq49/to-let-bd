@@ -13,4 +13,8 @@ return new class extends Migration {
             $t->timestamps();
         });
     }
+    public function down(): void {
+        Schema::dropIfExists('reports');
+        Schema::table('listings',fn(Blueprint $t)=>$t->dropColumn('photo'));
+    }
 };

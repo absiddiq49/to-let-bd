@@ -23,5 +23,12 @@ return new class extends Migration {
             $t->timestamps();
         });
     }
-    public function down(): void { Schema::dropIfExists('listings'); }
+    public function down(): void {
+        // The users table remains compatible with existing installations.
+        Schema::dropIfExists('listings');
+        Schema::table('users', function (Blueprint $t) {
+            $t->dropUnique(['phone']);
+            $t->dropColumn(['phone','role']);
+        });
+    }
 };

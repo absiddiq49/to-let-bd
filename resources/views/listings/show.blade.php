@@ -1,0 +1,14 @@
+@extends('layout')
+@section('title',$listing->display_title.' | ToLet BD')
+@section('body')
+<div class="wrap page"><div class="page-title"><a class="quiet" href="{{ route('home') }}">সব বিজ্ঞাপন</a><span class="pill {{ $listing->display_status }}">{{ config('tolet.statuses')[$listing->display_status] }}</span></div><div class="listing-detail"><section class="panel"><div class="photo">@if($listing->photo)<img src="{{ asset('storage/'.$listing->photo) }}" alt="{{ $listing->display_title }}">@else<span class="placeholder">⌂</span>@endif</div><h1>{{ $listing->display_title }}</h1><div class="place">⌖ {{ $listing->area }}, {{ $listing->district }}</div><div class="detail-row"><span>{{ $listing->type }}</span>@if($listing->bedrooms!==null)<span>{{ $listing->bedrooms }} বেডরুম</span>@endif @if($listing->bathrooms!==null)<span>{{ $listing->bathrooms }} বাথরুম</span>@endif @if($listing->size_sqft)<span>{{ number_format($listing->size_sqft) }} বর্গফুট</span>@endif</div><h2>সম্পত্তির বিবরণ</h2><p class="summary">{{ $listing->description ?: 'বিস্তারিত জানতে মালিকের সাথে যোগাযোগ করুন।' }}</p>@if($listing->features)<p>{{ $listing->features }}</p>@endif</section>
+<aside><div class="panel"><div class="price">৳{{ number_format($listing->rent) }} <span>/ মাস</span></div>@if($listing->service_charge!==null)<p>সার্ভিস চার্জ: ৳{{ number_format($listing->service_charge) }}</p>@endif @if($listing->available_from)<p>ভাড়া শুরু: {{ $listing->available_from->format('d-m-Y') }}</p>@endif
+@if($listing->isLive())
+@auth @if($listing->user->phone)<a class="primary" href="tel:{{ $listing->user->phone }}">কল করুন · {{ $listing->user->phone }}</a>@else<p class="sub">ফোন নম্বর দেওয়া নেই।</p>@endif
+@php($saved=auth()->user()->savedListings()->where('listings.id',$listing->id)->exists())
+<form class="spaced" method="post" action="{{ route($saved?'listings.unfavorite':'listings.favorite',$listing) }}">@csrf @if($saved) @method('DELETE') @endif<button class="quiet">{{ $saved?'পছন্দ থেকে সরান':'♡ পছন্দে রাখুন' }}</button></form>
+@else<a class="primary" href="{{ route('login') }}">যোগাযোগের জন্য লগইন</a>@endauth
+@endif<div class="note"><b>নিরাপত্তা পরামর্শ</b><p>বাসা না দেখে অগ্রিম টাকা পাঠাবেন না। মালিকের পরিচয় ও সম্পত্তি যাচাই করুন।</p></div></div>
+@auth @if($listing->isLive() && auth()->id()!==$listing->user_id)<form method="post" class="panel report-form spaced" action="{{ route('listings.report',$listing) }}">@csrf<h3>বিজ্ঞাপন রিপোর্ট করুন</h3><div class="field"><label for="reason">কারণ</label><select name="reason" id="reason" required>@foreach(config('tolet.report_reasons') as $key=>$label)<option value="{{ $key }}">{{ $label }}</option>@endforeach</select></div><div class="field"><label for="details">অতিরিক্ত তথ্য</label><textarea name="details" id="details" maxlength="500"></textarea></div><button class="danger">রিপোর্ট জমা দিন</button></form>@endif @endauth
+</aside></div></div>
+@endsection

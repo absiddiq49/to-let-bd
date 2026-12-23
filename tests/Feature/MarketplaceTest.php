@@ -58,4 +58,38 @@ class MarketplaceTest extends TestCase {
         $this->withSession(['admin_challenge'=>['id'=>$admin->id,'expires'=>now()->addMinute()->timestamp]])->post(route('admin.verify'),['code'=>'123456'])->assertRedirect(route('admin.index'));
         $this->assertAuthenticatedAs($admin);
     }
+    public function test_visit_request_wanted_post_and_admin_badges():void {
+        $owner=$this->user('01700000010');
+        $tenant=$this->user('01700000011');
+        $l=$this->listing($owner);
+
+        $this->actingAs($tenant)->post(route('visits.store',$l),[
+            'preferred_date'=>now()->addDays(2)->format('Y-m-d'),
+            'preferred_time'=>'morning',
+            'message'=>'বাসা দেখতে চাই',
+        ])->assertRedirect();
+        $visit=$l->visits()->firstOrFail();
+        $this->assertSame('pending',$visit->status);
+
+        $this->actingAs($owner)->post(route('visits.respond',$visit),['status'=>'accepted'])->assertRedirect();
+        $this->assertSame('accepted',$visit->fresh()->status);
+
+        $this->actingAs($tenant)->post(route('wanted.store'),[
+            'title'=>'মিরপুরে ২ বেডের বাসা চাই',
+            'district'=>'ঢাকা',
+            'area'=>'মিরপুর ১০',
+            'type'=>'ফ্যামিলি বাসা',
+            'tenant_preference'=>'family',
+            'max_budget'=>18000,
+        ])->assertRedirect(route('wanted.index'));
+        $this->assertDatabaseHas('wanted_posts',['user_id'=>$tenant->id,'max_budget'=>18000,'status'=>'active']);
+
+        $admin=$this->admin();
+        $this->actingAs($admin)->post(route('admin.toggle-verify',$l))->assertRedirect();
+        $this->post(route('admin.toggle-feature',$l))->assertRedirect();
+        $this->assertTrue($l->fresh()->is_verified);
+        $this->assertTrue($l->fresh()->is_featured);
+
+        $this->get(route('sitemap'))->assertOk()->assertSee(route('listings.show',$l),false);
+    }
 }

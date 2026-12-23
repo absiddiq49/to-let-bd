@@ -1,47 +1,34 @@
-# ToLet BD — টু-লেট বাংলাদেশ
+# বাসাভাড়া বিডি — BasaVara BD
 
-A Bengali-first rental marketplace for Bangladesh, based on the original ToLet BD Laravel starter. Browse all 64 districts and the five original rental categories, filter by area and rent, view property details, and sign in by SMS OTP. Owners can create, edit, mark rented, renew, delete and monitor listings. Admins authenticate via email/password plus SMS OTP, review listings and reports, and see moderation history. Approved ads expire after 30 days.
+বাংলাদেশের ৬৪ জেলার জন্য দালাল মুক্ত, স্বচ্ছ ও SEO-ফ্রেন্ডলি টু-লেট এবং বাসা ভাড়ার ওয়েব অ্যাপ্লিকেশন (Laravel 12)।
 
-## Local installation
-Requirements: PHP 8.2+, Composer, PHP extensions PDO (SQLite or MySQL), mbstring, fileinfo, openssl, tokenizer, XML, cURL. No Node build step is required.
+## প্রধান ফিচারসমূহ (BD মার্কেটের চাহিদা অনুযায়ী যুক্ত)
+- **দালাল মুক্ত / সরাসরি মালিক ব্যাজ:** মালিক নিজে বনাম ব্রোকার/এজেন্ট স্পষ্টভাবে চিহ্নিত ও ফিল্টারযোগ্য।
+- **যাচাইকৃত ও ফিচার্ড ব্যাজ:** অ্যাডমিন প্যানেল থেকে এক ক্লিকে **ভেরিফাইড** এবং **ফিচার্ড** পিন করার সুবিধা।
+- **ভাড়াটিয়ার ধরন ফিল্টার:** শুধু পরিবার, ব্যাচেলর (ছেলে), ব্যাচেলর (মেয়ে) ও সবার জন্য আলাদা ট্যাগ ও ফিল্টার।
+- **স্বচ্ছ মাসিক খরচের হিসাব:** মূল ভাড়ার পাশাপাশি সার্ভিস চার্জ, পানির বিল, অ্যাডভান্স/জামানত, গ্যাসের ধরন ও বিদ্যুৎ মিটারের বিবরণ।
+- **এক ক্লিকে WhatsApp ও ভিজিট বুকিং:** সরাসরি মালিককে WhatsApp মেসেজ পাঠানোর সুবিধা এবং ইন-অ্যাপ **বাসা দেখার অনুরোধ (Visit Scheduling)** — মালিক Accept/Decline করতে পারেন।
+- **"বাসা চাই" বোর্ড (`/wanted`):** পছন্দের বাসা না পেলে ভাড়াটিয়ারা বাজেট ও এলাকা দিয়ে চাহিদা পোস্ট করতে পারেন।
+- **সুবিধাসমূহ (Amenities):** লিফট, জেনারেটর, পার্কিং, সিকিউরিটি গার্ড, সিসিটিভি, ওয়াই-ফাই, বারান্দা, ছাদ, আইপিএস ইত্যাদি চেকবক্স।
+- **SEO ও সোশ্যাল শেয়ারিং:** ডাইনামিক মেটা ট্যাগ, OpenGraph, JSON-LD `RealEstateListing`/`WebSite` স্কিমা এবং `/sitemap.xml`।
+- **উন্নত অ্যাডমিন ড্যাশবোর্ড:** KPI কার্ড, যাচাইকৃত/রিপোর্টকৃত ফিল্টার, এক ক্লিক ভেরিফাই/ফিচার, বাসা চাই মডারেশন এবং অ্যাক্টিভিটি লগ।
 
-Windows PowerShell:
+## Local Installation
+Requirements: PHP 8.2+, Composer, PDO (SQLite or MySQL), mbstring, fileinfo, openssl, tokenizer, XML, cURL.
+
 ```powershell
-git clone https://github.com/absiddiq49/to-let-bd.git
-cd to-let-bd
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 php artisan tolet:admin
 php artisan serve
 ```
 
-Linux/macOS:
+Existing database থেকে আপগ্রেড করতে:
 ```bash
-composer install
-cp .env.example .env
-touch database/database.sqlite
-php artisan key:generate
 php artisan migrate
-php artisan storage:link
-php artisan tolet:admin
-php artisan serve
 ```
+নতুন ফিচারগুলোর জন্য একটি Additive Migration (`2027_01_04_000000_add_basavara_features.php`) যুক্ত করা হয়েছে, তাই পুরনো ডাটা সম্পূর্ণ নিরাপদ থাকবে।
 
-Open http://127.0.0.1:8000 in Chrome. Admin login: http://127.0.0.1:8000/admin/login. Local OTPs are logged to storage/logs/laravel.log. Do not use APP_ENV=local on a live server. No default credentials or fake ads are seeded.
-
-### Existing database
-Back up the database and uploaded files. Copy the previous .env separately (never commit it); run composer install and php artisan migrate. Existing data is retained by the additive migration. The new UI replaces the former Filament-only admin. Existing admin accounts need an OTP-enabled phone assigned uniquely; use `php artisan tolet:admin` for a new account.
-
-### MySQL
-Set DB_CONNECTION=mysql, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD in .env before running migrations. Use an actual database created in MySQL.
-
-### SMS gateway & deployment
-The gateway adapter in app/Services/OtpService.php expects form fields api_key, number and message, and a successful HTTP response. Configure SMS_URL and SMS_API_KEY to your provider, verify its response semantics and adapt if needed. Use HTTPS, APP_ENV=production, APP_DEBUG=false, SESSION_SECURE_COOKIE=true, strong APP_KEY, private .env, a writable storage directory, production database/cache, backups and monitoring. Point the web root to public/; do not expose storage/logs or .env. Use a private staging environment and verify SMS, OTP delivery, access policies, image uploads and database recovery before public launch. Configure consent/privacy policies appropriate for the deployment.
-
-### Tests
+## Tests
 ```bash
 php artisan test
 ```
-GitHub Actions installs PHP/Composer dependencies and runs the test suite on SQLite. Includes visibility/expiry, ownership, favorites, duplicate reports, admin moderation and OTP challenge tests. The included original archive is legacy and should not be used as the installation source.
-
-### Design
-No third-party image dependencies. Only uploaded authentic property photos are displayed, and placeholder imagery is clearly a placeholder. Approved listings become public; owner phone is revealed only to authenticated users. All data and administrative decisions are persisted in the server database, not localStorage.

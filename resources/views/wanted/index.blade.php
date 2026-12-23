@@ -1,5 +1,5 @@
 @extends('layout')
-@section('title', 'বাসা চাই বোর্ড | ভাড়াসাথী')
+@section('title', 'বাসা চাই বোর্ড | টু-লেট খুঁজি')
 @section('meta_description', 'আপনার পছন্দের এলাকা ও বাজেট অনুযায়ী বাসা চাই পোস্ট দিন। সরাসরি বাড়ির মালিকরা আপনার সাথে যোগাযোগ করবেন।')
 @section('body')
 <div class="wrap page">

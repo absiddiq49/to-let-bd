@@ -42,7 +42,7 @@
     <div class="nav">
         <a class="brand" href="{{ route('home') }}">
             <span class="mark" aria-hidden="true">⌂</span>
-            <span class="brand-name">ভাড়া<span class="accent">সাথী</span><small>VaraSathi · দালাল মুক্ত টু-লেট</small></span>
+            <span class="brand-name">টু-লেট<span class="accent">খুঁজি</span><small>ToletKhuji · দালাল মুক্ত টু-লেট</small></span>
         </a>
         <nav class="desktop-nav" aria-label="প্রধান নেভিগেশন">
             <a class="navlink {{ request()->routeIs('home', 'listings.show') ? 'active' : '' }}" href="{{ route('home') }}">বাসা খুঁজুন</a>
@@ -90,7 +90,7 @@
 <footer>
     <div class="footer-inner">
         <div class="footer-brand">
-            <b>ভাড়া<span class="accent">সাথী</span></b>
+            <b>টু-লেট<span class="accent">খুঁজি</span></b>
             <p>বাংলাদেশের ৬৪ জেলায় দালাল মুক্ত ও যাচাইকৃত বাসা ভাড়ার নির্ভরযোগ্য ঠিকানা।</p>
         </div>
         <div class="footer-links">
@@ -101,7 +101,7 @@
         </div>
         <div class="footer-note">
             <span>নিরাপত্তা: বাসা সরাসরি দেখে ও মালিকের পরিচয় যাচাই করে লেনদেন করুন।</span>
-            <small>© {{ date('Y') }} VaraSathi (ভাড়াসাথী) · varasathi.com</small>
+            <small>© {{ date('Y') }} ToletKhuji (টু-লেট খুঁজি) · toletkhuji.com</small>
         </div>
     </div>
 </footer>

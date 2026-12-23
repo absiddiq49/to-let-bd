@@ -1,5 +1,5 @@
 @extends('layout')
-@section('title', 'মডারেশন কার্যক্রম লগ | ভাড়াসাথী')
+@section('title', 'মডারেশন কার্যক্রম লগ | টু-লেট খুঁজি')
 @section('body')
 <div class="wrap page">
     <div class="page-title">

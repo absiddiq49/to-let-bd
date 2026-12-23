@@ -1,6 +1,6 @@
 @extends('layout')
-@section('title', $listing->display_title.' — '.$listing->area.', '.$listing->district.' | ভাড়াসাথী')
-@section('meta_description', $listing->display_title.'। মাসিক ভাড়া ৳'.number_format($listing->rent).'। এলাকা: '.$listing->area.', '.$listing->district.'। বিস্তারিত জানতে ভাড়াসাথী দেখুন।')
+@section('title', $listing->display_title.' — '.$listing->area.', '.$listing->district.' | টু-লেট খুঁজি')
+@section('meta_description', $listing->display_title.'। মাসিক ভাড়া ৳'.number_format($listing->rent).'। এলাকা: '.$listing->area.', '.$listing->district.'। বিস্তারিত জানতে টু-লেট খুঁজি দেখুন।')
 @section('og_type', 'article')
 @if($listing->photo)
     @section('og_image', asset('storage/'.$listing->photo))

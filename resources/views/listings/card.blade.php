@@ -3,7 +3,7 @@
         @if($l->photo)
             <img loading="lazy" src="{{ asset('storage/'.$l->photo) }}" alt="{{ $l->display_title }}">
         @else
-            <span class="placeholder" aria-label="ছবি নেই">⌂</span>
+            @include('listings.poster', ['item' => $l])
         @endif
 
         <div class="badge-stack">

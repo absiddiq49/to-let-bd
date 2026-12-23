@@ -40,7 +40,7 @@
                 @if($listing->photo)
                     <img src="{{ asset('storage/'.$listing->photo) }}" alt="{{ $listing->display_title }}">
                 @else
-                    <span class="placeholder">⌂</span>
+                    @include('listings.poster', ['item' => $listing])
                 @endif
             </div>
 

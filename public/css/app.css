@@ -550,3 +550,128 @@ footer { border-top: 1px solid var(--line); background: #fff; margin-top: 24px; 
     height: 18px;
     top: -10px;
 }
+
+/* Modern Professional Contact Buttons (Call & WhatsApp) */
+.contact-card {
+    display: grid;
+    gap: 10px;
+}
+.contact-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: #f6faf8;
+    border: 1px solid #e1ece7;
+}
+.contact-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0a7a5c, #064b3a);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.contact-meta b {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.25;
+    color: var(--ink);
+}
+.contact-meta small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+.contact-btn svg {
+    flex-shrink: 0;
+}
+.contact-btn:hover {
+    transform: translateY(-1px);
+}
+.contact-btn:active {
+    transform: translateY(0);
+}
+.contact-btn.call {
+    background: #0a7a5c;
+    color: #fff;
+    border: 1px solid #0a7a5c;
+    box-shadow: 0 2px 8px rgba(10, 122, 92, 0.22);
+}
+.contact-btn.call:hover {
+    background: #076149;
+    border-color: #076149;
+    box-shadow: 0 4px 12px rgba(10, 122, 92, 0.28);
+}
+.contact-btn.wa {
+    background: #fff;
+    color: #128c7e;
+    border: 1.5px solid #25d366;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.14);
+}
+.contact-btn.wa:hover {
+    background: #25d366;
+    color: #fff;
+    border-color: #25d366;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+}
+.contact-btn.compact {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+}
+.save-btn {
+    width: 100%;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #fff;
+    color: #465e56;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.save-btn:hover {
+    background: #f4f8f6;
+    border-color: #b7cfc5;
+    color: var(--ink);
+}
+.save-btn.is-saved {
+    color: #c83355;
+    background: #fff5f7;
+    border-color: #f3c4cf;
+}
+@media (max-width: 360px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}

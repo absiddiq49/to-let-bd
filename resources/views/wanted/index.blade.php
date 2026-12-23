@@ -54,7 +54,10 @@
                                     <form method="post" data-confirm="পোস্টটি মুছে ফেলবেন?" action="{{ route('wanted.destroy', $p) }}">@csrf @method('DELETE')<button class="danger small">মুছুন</button></form>
                                 </div>
                             @elseif($p->user->phone)
-                                <a class="primary small" href="tel:{{ $p->user->phone }}">কল করুন</a>
+                                <a class="contact-btn call compact" href="tel:{{ $p->user->phone }}">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    <span>কল করুন</span>
+                                </a>
                             @endif
                         @else
                             <a class="text-link" href="{{ route('login') }}">ফোন নম্বর দেখতে লগইন করুন →</a>

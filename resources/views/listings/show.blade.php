@@ -9,7 +9,7 @@
 @push('head')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
+    "@@context": "https://schema.org",
     "@type": "RealEstateListing",
     "name": @json($listing->display_title),
     "description": @json($listing->description ?: $listing->display_title),

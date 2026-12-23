@@ -23,7 +23,7 @@
     <script defer src="{{ asset('js/app.js') }}"></script>
     <script type="application/ld+json">
         {
-            "@context": "https://schema.org",
+            "@@context": "https://schema.org",
             "@type": "WebSite",
             "name": "{{ config('tolet.brand.name') }} ({{ config('tolet.brand.english_name') }})",
             "url": "{{ url('/') }}",

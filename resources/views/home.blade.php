@@ -1,5 +1,5 @@
 @extends('layout')
-@section('title', 'বাসাভাড়া বিডি | BasaVara BD — বাংলাদেশের দালাল মুক্ত টু-লেট ও বাসা ভাড়া')
+@section('title', 'ভাড়াসাথী | VaraSathi — বাংলাদেশের দালাল মুক্ত টু-লেট ও বাসা ভাড়া')
 @section('body')
 <section class="hero">
     <div class="wrap hero-inner">
@@ -14,7 +14,7 @@
             </div>
         </div>
         <aside class="hero-card">
-            <h3>কেন বাসাভাড়া বিডি আলাদা?</h3>
+            <h3>কেন ভাড়াসাথী আলাদা?</h3>
             <ul>
                 <li>সরাসরি মালিক বনাম ব্রোকার স্পষ্টভাবে চিহ্নিত</li>
                 <li>ব্যাচেলর / ফ্যামিলি ফিল্টার — অযথা কল করার ঝামেলা নেই</li>

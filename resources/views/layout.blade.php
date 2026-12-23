@@ -2,9 +2,10 @@
 <html lang="bn">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>@yield('title', config('tolet.brand.name').' | '.config('tolet.brand.english_name').' — দালাল মুক্ত টু-লেট ও বাসা ভাড়া')</title>
     <meta name="description" content="@yield('meta_description', config('tolet.brand.description'))">
+    <meta name="theme-color" content="#0a7a5c">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:site_name" content="{{ config('tolet.brand.name') }} | {{ config('tolet.brand.english_name') }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
@@ -41,9 +42,9 @@
     <div class="nav">
         <a class="brand" href="{{ route('home') }}">
             <span class="mark" aria-hidden="true">⌂</span>
-            <span class="brand-name">বাসাভাড়া<span class="accent">বিডি</span><small>BasaVara BD · দালাল মুক্ত টু-লেট</small></span>
+            <span class="brand-name">ভাড়া<span class="accent">সাথী</span><small>VaraSathi · দালাল মুক্ত টু-লেট</small></span>
         </a>
-        <nav aria-label="প্রধান নেভিগেশন">
+        <nav class="desktop-nav" aria-label="প্রধান নেভিগেশন">
             <a class="navlink {{ request()->routeIs('home', 'listings.show') ? 'active' : '' }}" href="{{ route('home') }}">বাসা খুঁজুন</a>
             <a class="navlink {{ request()->routeIs('wanted.*') ? 'active' : '' }}" href="{{ route('wanted.index') }}">বাসা চাই</a>
             @auth
@@ -61,7 +62,7 @@
             @else
                 <a class="quiet small" href="{{ route('login') }}">লগইন</a>
             @endauth
-            <a class="primary" href="{{ route('listings.create') }}">＋ ফ্রি বিজ্ঞাপন দিন</a>
+            <a class="primary header-cta" href="{{ route('listings.create') }}">＋ <span class="cta-full">ফ্রি বিজ্ঞাপন দিন</span><span class="cta-short">বিজ্ঞাপন</span></a>
         </div>
     </div>
 </header>
@@ -89,7 +90,7 @@
 <footer>
     <div class="footer-inner">
         <div class="footer-brand">
-            <b>বাসাভাড়া<span class="accent">বিডি</span></b>
+            <b>ভাড়া<span class="accent">সাথী</span></b>
             <p>বাংলাদেশের ৬৪ জেলায় দালাল মুক্ত ও যাচাইকৃত বাসা ভাড়ার নির্ভরযোগ্য ঠিকানা।</p>
         </div>
         <div class="footer-links">
@@ -100,9 +101,43 @@
         </div>
         <div class="footer-note">
             <span>নিরাপত্তা: বাসা সরাসরি দেখে ও মালিকের পরিচয় যাচাই করে লেনদেন করুন।</span>
-            <small>© {{ date('Y') }} BasaVara BD (বাসাভাড়া বিডি)</small>
+            <small>© {{ date('Y') }} VaraSathi (ভাড়াসাথী) · varasathi.com</small>
         </div>
     </div>
 </footer>
+
+<nav class="mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন">
+    <a class="{{ request()->routeIs('home', 'listings.show') ? 'active' : '' }}" href="{{ route('home') }}">
+        <span class="mb-ico" aria-hidden="true">⌂</span>
+        <span>খুঁজুন</span>
+    </a>
+    <a class="{{ request()->routeIs('wanted.*') ? 'active' : '' }}" href="{{ route('wanted.index') }}">
+        <span class="mb-ico" aria-hidden="true">⌕</span>
+        <span>বাসা চাই</span>
+    </a>
+    <a class="mb-post" href="{{ route('listings.create') }}">
+        <span class="mb-ico" aria-hidden="true">＋</span>
+        <span>পোস্ট</span>
+    </a>
+    @auth
+        <a class="{{ request()->routeIs('visits.*') ? 'active' : '' }}" href="{{ route('visits.index') }}">
+            <span class="mb-ico" aria-hidden="true">📅</span>
+            <span>ভিজিট</span>
+        </a>
+        <a class="{{ request()->routeIs('mine', 'saved') ? 'active' : '' }}" href="{{ route('mine') }}">
+            <span class="mb-ico" aria-hidden="true">☰</span>
+            <span>আমার</span>
+        </a>
+    @else
+        <a class="{{ request()->routeIs('saved') ? 'active' : '' }}" href="{{ route('login') }}">
+            <span class="mb-ico" aria-hidden="true">♡</span>
+            <span>পছন্দ</span>
+        </a>
+        <a class="{{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">
+            <span class="mb-ico" aria-hidden="true">●</span>
+            <span>লগইন</span>
+        </a>
+    @endauth
+</nav>
 </body>
 </html>

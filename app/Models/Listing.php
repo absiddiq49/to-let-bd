@@ -96,7 +96,7 @@ class Listing extends Model
         if (str_starts_with($digits, '01') && strlen($digits) === 11) {
             $digits = '88'.$digits;
         }
-        $text = rawurlencode('আসসালামু আলাইকুম, বাসাভাড়া বিডি-তে আপনার "'.$this->display_title.'" ('.$this->area.', '.$this->district.') বিজ্ঞাপনটি সম্পর্কে জানতে চাই।');
+        $text = rawurlencode('আসসালামু আলাইকুম, ভাড়াসাথী-তে আপনার "'.$this->display_title.'" ('.$this->area.', '.$this->district.') বিজ্ঞাপনটি সম্পর্কে জানতে চাই।');
         return "https://wa.me/{$digits}?text={$text}";
     }
 

@@ -1,5 +1,5 @@
 @extends('layout')
-@section('title', $listing->exists ? 'বিজ্ঞাপন সম্পাদনা | বাসাভাড়া বিডি' : 'নতুন ফ্রি বিজ্ঞাপন দিন | বাসাভাড়া বিডি')
+@section('title', $listing->exists ? 'বিজ্ঞাপন সম্পাদনা | ভাড়াসাথী' : 'নতুন ফ্রি বিজ্ঞাপন দিন | ভাড়াসাথী')
 @section('body')
 <div class="wrap page">
     <div class="page-title">

@@ -111,4 +111,40 @@ class Listing extends Model
         }
         return $items;
     }
+
+    public function getIsImmediateAttribute(): bool
+    {
+        return !$this->available_from || $this->available_from->lessThanOrEqualTo(now()->endOfDay());
+    }
+
+    public function getAvailableMonthLabelAttribute(): string
+    {
+        if ($this->status === 'rented') {
+            return 'ভাড়া হয়ে গেছে';
+        }
+        if ($this->is_immediate) {
+            return 'এখনই খালি';
+        }
+        $bnMonths = [
+            1 => 'জানুয়ারি', 2 => 'ফেব্রুয়ারি', 3 => 'মার্চ', 4 => 'এপ্রিল',
+            5 => 'মে', 6 => 'জুন', 7 => 'জুলাই', 8 => 'আগস্ট',
+            9 => 'সেপ্টেম্বর', 10 => 'অক্টোবর', 11 => 'নভেম্বর', 12 => 'ডিসেম্বর',
+        ];
+        $bnDigits = ['0'=>'০','1'=>'১','2'=>'২','3'=>'৩','4'=>'৪','5'=>'৫','6'=>'৬','7'=>'৭','8'=>'৮','9'=>'৯'];
+        $month = $bnMonths[(int) $this->available_from->format('n')] ?? $this->available_from->format('F');
+        $year = strtr($this->available_from->format('Y'), $bnDigits);
+        return $month.' '.$year;
+    }
+
+    public function scopeForMonth($q, string $month)
+    {
+        if ($month === 'now') {
+            return $q->where(fn ($sub) => $sub->whereNull('available_from')->orWhereDate('available_from', '<=', now()->toDateString()));
+        }
+        if (preg_match('/^\d{4}-\d{2}$/', $month)) {
+            [$y, $m] = explode('-', $month);
+            return $q->whereYear('available_from', (int) $y)->whereMonth('available_from', (int) $m);
+        }
+        return $q;
+    }
 }

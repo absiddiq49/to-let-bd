@@ -8,7 +8,8 @@
             <h1>দালাল ছাড়াই খুঁজুন,<br><span>নিজের পছন্দের বাসা।</span></h1>
             <p>পরিবার, ব্যাচেলর (ছেলে/মেয়ে), সাবলেট কিংবা অফিস — আসল ভাড়া, সার্ভিস চার্জ ও মালিকের সরাসরি তথ্য এক জায়গায়।</p>
             <div class="trust-stats">
-                <div class="trust-pill"><b>{{ $quickStats['live'] ?? $listings->total() }}</b> <span>সক্রিয় বিজ্ঞাপন</span></div>
+                <div class="trust-pill"><b>{{ $quickStats['live'] ?? $listings->total() }}</b> <span>খালি বিজ্ঞাপন</span></div>
+                <div class="trust-pill"><b>{{ $quickStats['immediate'] ?? 0 }}</b> <span>এখনই খালি</span></div>
                 <div class="trust-pill"><b>{{ $quickStats['direct_owner'] ?? 0 }}</b> <span>সরাসরি মালিক</span></div>
                 <div class="trust-pill"><b>{{ $quickStats['verified'] ?? 0 }}</b> <span>যাচাইকৃত বাসা</span></div>
             </div>
@@ -68,6 +69,14 @@
         <button class="primary" type="submit">⌕ খুঁজুন</button>
     </form>
 
+    <div class="chip-row" aria-label="কোন মাসের জন্য">
+        <span class="chip-label">কোন মাসের জন্য:</span>
+        <a class="chip {{ !request('month') ? 'active' : '' }}" href="{{ route('home', request()->except(['month', 'page'])) }}">সব মাস</a>
+        @foreach($monthOptions ?? [] as $mKey => $mLabel)
+            <a class="chip {{ request('month') === $mKey ? 'active' : '' }}" href="{{ route('home', array_merge(request()->except('page'), ['month' => request('month') === $mKey ? null : $mKey])) }}">{{ $mKey === 'now' ? '✓ '.$mLabel : '📅 '.$mLabel }}</a>
+        @endforeach
+    </div>
+
     <div class="chip-row" aria-label="দ্রুত ফিল্টার">
         <span class="chip-label">দ্রুত ফিল্টার:</span>
         <a class="chip {{ request('owner_only') ? 'active' : '' }}" href="{{ route('home', array_merge(request()->except('page'), ['owner_only' => request('owner_only') ? null : 1])) }}">✓ দালাল মুক্ত (মালিক নিজে)</a>
@@ -98,7 +107,7 @@
                 <p class="sub">{{ $listings->total() }}টি বিজ্ঞাপন পাওয়া গেছে</p>
             </div>
             <form method="get" action="{{ route('home') }}" class="actions">
-                @foreach(request()->only(['district', 'type', 'area', 'max', 'tenant', 'owner_only', 'verified', 'gas']) as $k => $v)
+                @foreach(request()->only(['district', 'type', 'area', 'max', 'tenant', 'owner_only', 'verified', 'gas', 'month']) as $k => $v)
                     <input type="hidden" name="{{ $k }}" value="{{ $v }}">
                 @endforeach
                 <select name="sort" class="sort" aria-label="সাজানোর ধরন">

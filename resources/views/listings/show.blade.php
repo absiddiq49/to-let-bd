@@ -59,7 +59,7 @@
             </div>
 
             <div class="info-grid">
-                <div class="info-cell"><small>ভাড়া শুরু</small><b>{{ $listing->available_from ? $listing->available_from->format('d-m-Y') : 'আলোচনা সাপেক্ষে' }}</b></div>
+                <div class="info-cell"><small>কোন মাসের জন্য / খালি</small><b>{{ $listing->available_month_label }}@if($listing->available_from && !$listing->is_immediate) ({{ $listing->available_from->format('d-m-Y') }})@endif</b></div>
                 <div class="info-cell"><small>তলা / ফ্লোর</small><b>{{ $listing->floor_level ?: 'উল্লেখ নেই' }}</b></div>
                 <div class="info-cell"><small>গ্যাস সুবিধা</small><b>{{ $listing->gas_type ? (config('tolet.gas_types')[$listing->gas_type] ?? 'উল্লেখ নেই') : 'উল্লেখ নেই' }}</b></div>
                 <div class="info-cell"><small>বিদ্যুৎ মিটার</small><b>{{ $listing->electricity_type ? (config('tolet.electricity_types')[$listing->electricity_type] ?? 'উল্লেখ নেই') : 'উল্লেখ নেই' }}</b></div>

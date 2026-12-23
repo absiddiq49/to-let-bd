@@ -18,6 +18,7 @@ class ListingController extends Controller
             'owner_only' => ['nullable', 'boolean'],
             'verified' => ['nullable', 'boolean'],
             'gas' => ['nullable', Rule::in(array_keys(config('tolet.gas_types')))],
+            'month' => ['nullable', 'string', 'max:10'],
             'area' => 'nullable|string|max:100',
             'max' => 'nullable|integer|min:0|max:10000000',
             'sort' => ['nullable', Rule::in(['new', 'low', 'high', 'popular'])],
@@ -30,6 +31,7 @@ class ListingController extends Controller
             ->when(!empty($f['owner_only']), fn ($q) => $q->where('owner_type', 'owner'))
             ->when(!empty($f['verified']), fn ($q) => $q->where('is_verified', true))
             ->when($f['gas'] ?? null, fn ($q, $v) => $q->where('gas_type', $v))
+            ->when($f['month'] ?? null, fn ($q, $v) => $q->forMonth($v))
             ->when($f['area'] ?? null, fn ($q, $v) => $q->where(fn ($q) => $q->where('area', 'like', "%$v%")->orWhere('title', 'like', "%$v%")->orWhere('district', 'like', "%$v%")))
             ->when(isset($f['max']), fn ($q) => $q->where('rent', '<=', $f['max']));
 
@@ -46,9 +48,22 @@ class ListingController extends Controller
             'live' => Listing::live()->count(),
             'direct_owner' => Listing::live()->where('owner_type', 'owner')->count(),
             'verified' => Listing::live()->where('is_verified', true)->count(),
+            'immediate' => Listing::live()->forMonth('now')->count(),
         ];
 
-        return view('home', compact('listings', 'quickStats'));
+        $bnMonths = [
+            1 => 'জানুয়ারি', 2 => 'ফেব্রুয়ারি', 3 => 'মার্চ', 4 => 'এপ্রিল',
+            5 => 'মে', 6 => 'জুন', 7 => 'জুলাই', 8 => 'আগস্ট',
+            9 => 'সেপ্টেম্বর', 10 => 'অক্টোবর', 11 => 'নভেম্বর', 12 => 'ডিসেম্বর',
+        ];
+        $bnDigits = ['0'=>'০','1'=>'১','2'=>'২','3'=>'৩','4'=>'৪','5'=>'৫','6'=>'৬','7'=>'৭','8'=>'৮','9'=>'৯'];
+        $monthOptions = ['now' => 'এখনই খালি'];
+        for ($i = 1; $i <= 4; $i++) {
+            $dt = now()->startOfMonth()->addMonths($i);
+            $monthOptions[$dt->format('Y-m')] = $bnMonths[(int) $dt->format('n')].' '.strtr($dt->format('Y'), $bnDigits);
+        }
+
+        return view('home', compact('listings', 'quickStats', 'monthOptions'));
     }
 
     public function show(Request $r, Listing $listing)

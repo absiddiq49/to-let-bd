@@ -92,4 +92,26 @@ class MarketplaceTest extends TestCase {
 
         $this->get(route('sitemap'))->assertOk()->assertSee(route('listings.show',$l),false);
     }
+    public function test_rented_listing_is_hidden_from_public_and_month_filter_works():void {
+        $owner=$this->user('01700000020');
+        $other=$this->user('01700000021');
+        $liveNow=$this->listing($owner);
+        $liveNow->forceFill(['title'=>'এখনই খালি বাসা','available_from'=>now()->toDateString()])->save();
+
+        $nextMonthDate=now()->startOfMonth()->addMonth();
+        $liveNext=$this->listing($owner);
+        $liveNext->forceFill(['title'=>'আগামী মাসের বাসা','available_from'=>$nextMonthDate->toDateString()])->save();
+
+        $rented=$this->listing($owner,'rented');
+        $rented->forceFill(['title'=>'ভাড়া হয়ে যাওয়া বাসা'])->save();
+
+        $this->get('/')->assertOk()->assertSee('এখনই খালি বাসা')->assertSee('আগামী মাসের বাসা')->assertDontSee('ভাড়া হয়ে যাওয়া বাসা');
+        $this->get(route('listings.show',$rented))->assertNotFound();
+        $this->actingAs($other)->get(route('listings.show',$rented))->assertNotFound();
+        $this->actingAs($owner)->get(route('listings.show',$rented))->assertOk();
+        $this->get(route('sitemap'))->assertOk()->assertDontSee(route('listings.show',$rented),false);
+
+        $this->get('/?month=now')->assertOk()->assertSee('এখনই খালি বাসা')->assertDontSee('আগামী মাসের বাসা');
+        $this->get('/?month='.$nextMonthDate->format('Y-m'))->assertOk()->assertSee('আগামী মাসের বাসা')->assertDontSee('এখনই খালি বাসা');
+    }
 }

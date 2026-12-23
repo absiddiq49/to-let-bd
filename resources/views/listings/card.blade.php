@@ -55,7 +55,13 @@
     </div>
 
     <div class="card-foot">
-        <span class="sub">{{ $l->available_from ? 'শুরু: '.$l->available_from->format('d-m-Y') : 'খালি আছে' }}</span>
+        @if($l->status === 'rented')
+            <span class="pill rented">✕ ভাড়া হয়ে গেছে</span>
+        @elseif($l->is_immediate)
+            <span class="pill approved">✓ এখনই খালি</span>
+        @else
+            <span class="pill pending">📅 খালি: {{ $l->available_month_label }}</span>
+        @endif
         <a class="quiet small" href="{{ route('listings.show', $l) }}">বিস্তারিত →</a>
     </div>
 
